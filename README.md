@@ -1,14 +1,10 @@
-# 📞 Salla Call Center Performance & SLA Dashboard
+# Salla Call Center Performance & SLA Dashboard
 
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![DAX](https://img.shields.io/badge/DAX-Operational_KPIs-blue?style=for-the-badge)
-![Power Query](https://img.shields.io/badge/Power_Query-ETL-green?style=for-the-badge)
-![Author](https://img.shields.io/badge/Author-Ahmed_Mohamed-cyan?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)
+**Tools:** Power BI, DAX, Power Query
 
 ---
 
-## 📌 Executive Summary
+## Executive Summary
 
 The **Salla Call Center Performance & SLA Dashboard** is an operational telemetry solution developed in **Power BI**. Designed for call center supervisors, customer support heads, and workforce management leads, this dashboard monitors call volumes, agent productivity, SLA compliance, call abandonment, average speed of answer (ASA), and volume forecast accuracy.
 
@@ -16,17 +12,17 @@ Analyzing **1.74 Million offered calls** and **1.72 Million handled calls** acro
 
 ---
 
-## 🖼️ Visual Preview & Media Assets
+## Visual Preview & Media Assets
 
-### 📊 Interactive Dashboard Snapshot
+### Interactive Dashboard Snapshot
 ![Salla Call Center Performance Dashboard](dashboard.png)
 
-### 📄 Executive PDF Report
-- 📄 **[Download / View PDF Executive Report](report.pdf)** - Complete operational report detailing SLA benchmarks, agent performance scorecards, and call distributions.
+### Executive PDF Report
+- **[Download / View PDF Executive Report](report.pdf)** - Complete operational report detailing SLA benchmarks, agent performance scorecards, and call distributions.
 
 ---
 
-## 🎯 Business Problem & Core Telemetry Objectives
+## Business Problem & Core Telemetry Objectives
 
 Customer support leadership needed clear visibility into high-volume call traffic to answer:
 1. **SLA Compliance**: Are customer calls answered within the targeted threshold (80% answered in under 20 seconds)?
@@ -36,25 +32,25 @@ Customer support leadership needed clear visibility into high-volume call traffi
 
 ---
 
-## 🏗️ Data Schema & Processing Pipeline
+## Data Schema & Processing Pipeline
 
 Raw telephony logs were cleaned in **Power Query** to remove invalid timestamp duplicates, standardize status flags (Handled, Abandoned, Transferred), and construct a relational schema:
 
 ```
-┌────────────────────────┐         ┌────────────────────────┐
-│     Dim_Call_Agent     │         │      Dim_Calendar      │
-└───────────┬────────────┘         └───────────┬────────────┘
-            │ (1:N)                            │ (1:N)
-            ▼                                  ▼
+┌────────────────────────┐     ┌────────────────────────┐
+│     Dim_Call_Agent     │     │      Dim_Calendar      │
+└───────────┬────────────┘     └───────────┬────────────┘
+            │ (1:N)                        │ (1:N)
+            ▼                              ▼
 ┌───────────────────────────────────────────────────────────┐
-│                    Fact_Call_Records                      │
-│ (OfferedCalls, HandledCalls, SpeedOfAnswer, SLA_Flag)     │
+│                     Fact_Call_Records                     │
+│  (OfferedCalls, HandledCalls, SpeedOfAnswer, SLA_Flag)    │
 └───────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📐 Key DAX Measures
+## Key DAX Measures
 
 ```dax
 // 1. Total Offered Calls (1.74M)
@@ -64,12 +60,12 @@ Total Offered Calls = SUM(Fact_Call_Records[OfferedCalls])
 Total Handled Calls = SUM(Fact_Call_Records[HandledCalls])
 
 // 3. Service Level Agreement % (Target > 90%)
-SLA % = 
+SLA % =
 VAR CallsWithinTarget = CALCULATE(SUM(Fact_Call_Records[HandledCalls]), Fact_Call_Records[AnswerTime_Sec] <= 20)
 RETURN DIVIDE(CallsWithinTarget, [Total Offered Calls], 0)
 
 // 4. Abandonment Rate % (1.32%)
-Abandonment Rate % = 
+Abandonment Rate % =
 VAR AbandonedCalls = SUM(Fact_Call_Records[AbandonedCalls])
 RETURN DIVIDE(AbandonedCalls, [Total Offered Calls], 0)
 
@@ -77,7 +73,7 @@ RETURN DIVIDE(AbandonedCalls, [Total Offered Calls], 0)
 Average Speed of Answer (ASA) = AVERAGE(Fact_Call_Records[AnswerTime_Sec])
 
 // 6. Call Volume Forecast Accuracy % (71.60%)
-Forecast Accuracy % = 
+Forecast Accuracy % =
 VAR ActualVolume = [Total Offered Calls]
 VAR ForecastedVolume = SUM(Fact_Call_Records[ForecastedCalls])
 RETURN 1 - DIVIDE(ABS(ActualVolume - ForecastedVolume), ForecastedVolume, 0)
@@ -85,7 +81,7 @@ RETURN 1 - DIVIDE(ABS(ActualVolume - ForecastedVolume), ForecastedVolume, 0)
 
 ---
 
-## 📈 Key Dashboard Visualizations
+## Key Dashboard Visualizations
 
 1. **Executive Operational Scorecard**:
    - Primary Cards: 1.74M Offered Calls | 1.72M Handled Calls | 91.06% SLA | 1.32% Abandonment | 9.22s ASA.
@@ -101,7 +97,7 @@ RETURN 1 - DIVIDE(ABS(ActualVolume - ForecastedVolume), ForecastedVolume, 0)
 
 ---
 
-## 💡 Operational Recommendations & Impact
+## Operational Recommendations & Impact
 
 - **Optimized Shift Scheduling**: Increase staffing during peak call hours identified between 10 AM and 2 PM.
 - **Agent Coaching**: Conduct targeted training for agents with handle times significantly above team averages.
@@ -109,21 +105,21 @@ RETURN 1 - DIVIDE(ABS(ActualVolume - ForecastedVolume), ForecastedVolume, 0)
 
 ---
 
-## 🛠️ How to Open & Run
+## How to Open & Run
 
 1. Clone this repository:
-   ```bash
-   git clone https://github.com/albashmohandisahmed/salla-call-center-performance-dashboard.git
-   ```
+```bash
+git clone https://github.com/albashmohandisahmed/salla-call-center-performance-dashboard.git
+```
 2. Open `dashboard.png` or `report.pdf` to review the call center scorecard layout and DAX metrics.
 
 ---
 
-## 👨‍💻 Author & Contact
+## Author & Contact
 
 **Ahmed Mohamed Abd El Hamid**  
 *Data Analyst | Business Intelligence Analyst*  
-📍 Cairo, Egypt  
-📧 **Email**: [albashmohandisahmed@gmail.com](mailto:albashmohandisahmed@gmail.com)  
-🔗 **LinkedIn**: [linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali](https://linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali)  
-🐙 **GitHub**: [github.com/albashmohandisahmed](https://github.com/albashmohandisahmed)
+Cairo, Egypt  
+- **Email**: [albashmohandisahmed@gmail.com](mailto:albashmohandisahmed@gmail.com)
+- **LinkedIn**: [linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali](https://linkedin.com/in/ahmed-mohamed-abd-el-hamid-ali)
+- **GitHub**: [github.com/albashmohandisahmed](https://github.com/albashmohandisahmed)
